@@ -1,0 +1,48 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "title": "News Crawler — здоровье",
+  "uid": "news-crawler",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": { "from": "now-6h", "to": "now" },
+  "refresh": "15s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Frontier: URL в очереди",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "crawler_frontier_depth", "refId": "A" }]
+    },
+    {
+      "type": "stat",
+      "title": "Доля успешных страниц",
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 0 },
+      "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0, "max": 1 } },
+      "targets": [{ "expr": "crawler_pages_ok_ratio", "refId": "A" }]
+    },
+    {
+      "type": "stat",
+      "title": "Freshness raw, сек",
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 0 },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "targets": [{ "expr": "crawler_freshness_seconds", "refId": "A" }]
+    },
+    {
+      "type": "stat",
+      "title": "Уникальных HN-итемов",
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 0 },
+      "targets": [{ "expr": "crawler_seen_items", "refId": "A" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "Объём raw-слоёв (строк)",
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 6 },
+      "targets": [
+        { "expr": "crawler_raw_items_rows", "legendFormat": "hn_items", "refId": "A" },
+        { "expr": "crawler_raw_pages_rows", "legendFormat": "pages", "refId": "B" },
+        { "expr": "crawler_frontier_depth", "legendFormat": "frontier", "refId": "C" }
+      ]
+    }
+  ]
+}

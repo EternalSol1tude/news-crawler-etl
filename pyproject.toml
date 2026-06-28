@@ -1,0 +1,14 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+extend-select = ["I"]   # сортировка импортов
+
+[tool.ruff.lint.isort]
+# наши локальные модули — first-party, чтобы их группа была отдельной и стабильной
+known-first-party = ["config", "parsing", "redis_state", "storage", "hn_client",
+                     "discover", "crawl", "exporter", "ch_ops"]
+
+[tool.ruff.lint.per-file-ignores]
+"crawler/tests/*" = ["E402"]   # sys.path-инъекция до импортов в тестах

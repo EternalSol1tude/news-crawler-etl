@@ -1,0 +1,9 @@
+# Зависимости краулера (discover/crawl запускаются как python внутри Airflow)
+# + клиент ClickHouse для load/marts/dq.
+httpx==0.27.2
+redis==5.0.8
+boto3==1.35.24
+pyarrow==17.0.0
+selectolax==0.3.21
+tenacity==9.0.0
+clickhouse-connect==0.7.19
